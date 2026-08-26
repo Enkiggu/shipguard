@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"strconv"
+	"strings"
 )
 
 type Config struct {
@@ -21,6 +22,8 @@ type Config struct {
 	GitHubPrivateKey    string
 	GitHubWebhookSecret string
 	BaseURL             string
+	AllowedOrigins      []string
+	DemoPassword        string
 }
 
 func Load() *Config {
@@ -40,7 +43,28 @@ func Load() *Config {
 		GitHubPrivateKey:    getEnv("GITHUB_PRIVATE_KEY", ""),
 		GitHubWebhookSecret: getEnv("GITHUB_WEBHOOK_SECRET", "local-development-only"),
 		BaseURL:             getEnv("BASE_URL", "http://localhost:8080"),
+		AllowedOrigins:      getEnvList("ALLOWED_ORIGINS", []string{"http://localhost:3000"}),
+		DemoPassword:        getEnv("DEMO_PASSWORD", ""),
 	}
+}
+
+func getEnvList(key string, defaultVal []string) []string {
+	value := getEnv(key, "")
+	if value == "" {
+		return defaultVal
+	}
+
+	items := strings.Split(value, ",")
+	result := make([]string, 0, len(items))
+	for _, item := range items {
+		if trimmed := strings.TrimSpace(item); trimmed != "" {
+			result = append(result, trimmed)
+		}
+	}
+	if len(result) == 0 {
+		return defaultVal
+	}
+	return result
 }
 
 func getEnv(key, defaultVal string) string {

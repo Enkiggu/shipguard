@@ -1,0 +1,37 @@
+name: 'ShipGuard Supply Chain Security Gate'
+description: 'Continuously assess software supply chain risk, scan dependencies, detect secrets, evaluate licenses and gate CI/CD on security policy.'
+author: 'Ömer Faruk'
+inputs:
+  api-url:
+    description: 'ShipGuard API base URL'
+    required: false
+    default: 'http://localhost:8080'
+  token:
+    description: 'ShipGuard API Token / Secret'
+    required: true
+  repository:
+    description: 'GitHub repository full name (e.g. org/repo)'
+    required: false
+    default: ${{ github.repository }}
+  commit-sha:
+    description: 'Commit SHA to scan'
+    required: false
+    default: ${{ github.sha }}
+  branch:
+    description: 'Git branch name'
+    required: false
+    default: ${{ github.ref_name }}
+  fail-on-policy-violation:
+    description: 'Whether to fail the CI step if the security policy fails'
+    required: false
+    default: 'true'
+  max-wait-seconds:
+    description: 'Maximum time to wait for asynchronous scan completion'
+    required: false
+    default: '180'
+runs:
+  using: 'node20'
+  main: 'index.js'
+branding:
+  icon: 'shield'
+  color: 'blue'

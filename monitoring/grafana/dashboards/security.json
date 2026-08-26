@@ -1,0 +1,63 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 2,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "Critical & High Vulnerabilities Detected",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (severity) (shipguard_vulnerabilities_found_total)",
+          "legendFormat": "{{severity}}"
+        }
+      ]
+    },
+    {
+      "title": "Exposed Secrets Discovered",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (rule_id) (shipguard_secrets_found_total)",
+          "legendFormat": "{{rule_id}}"
+        }
+      ]
+    },
+    {
+      "title": "Dependencies Discovered Across Ecosystems",
+      "type": "piechart",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (ecosystem) (shipguard_dependencies_discovered_total)",
+          "legendFormat": "{{ecosystem}}"
+        }
+      ]
+    },
+    {
+      "title": "Security Policy Evaluation Decisions",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (status) (shipguard_policy_evaluations_total)",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["shipguard", "security"],
+  "time": { "from": "now-24h", "to": "now" },
+  "title": "ShipGuard — Supply Chain Security Intelligence",
+  "uid": "shipguard-security",
+  "version": 1
+}
