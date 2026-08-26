@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS audit_logs;
+DROP TABLE IF EXISTS webhook_events;
+DROP TABLE IF EXISTS reports;
+DROP TABLE IF EXISTS sbom_artifacts;
+DROP TABLE IF EXISTS finding_suppressions;
+DROP TABLE IF EXISTS policy_evaluations;
+DROP TABLE IF EXISTS policies;
+DROP TABLE IF EXISTS license_findings;
+DROP TABLE IF EXISTS secret_findings;
+DROP TABLE IF EXISTS vulnerability_findings;
+DROP TABLE IF EXISTS dependencies;
+DROP TABLE IF EXISTS scans;
+DROP TABLE IF EXISTS repositories;
+DROP TABLE IF EXISTS github_installations;
+DROP TABLE IF EXISTS memberships;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS organizations;

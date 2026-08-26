@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+bin/
+build/
+dist/
+coverage/
+coverage.txt
+node_modules/
+.next/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
